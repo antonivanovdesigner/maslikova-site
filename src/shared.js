@@ -10,12 +10,13 @@
     });
 
     /* подсветка текущей страницы в меню */
-    var path=(location.pathname.replace(/\/+$/,'')||'/');
+    var norm=function(x){x=x.replace(/\/+$/,'').replace(/\.html$/,'');if(x==='/index'||x==='')x='/';return x.charAt(0)==='/'?x:'/'+x;};
+    var path=norm(location.pathname);
     if(path==='/mentorship'){ path='/individual'; }
     q('.tm .nav a, .tm .burger-panel a').forEach(function(a){
       var h=a.getAttribute('href')||'';
       if(!h||h.charAt(0)==='#'||h.indexOf('#')>-1) return;
-      var p=h.replace(/\/+$/,'')||'/';
+      var p=norm(h);
       if(p===path){ a.setAttribute('aria-current','page'); }
     });
 
