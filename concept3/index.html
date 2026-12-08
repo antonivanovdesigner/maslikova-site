@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Вспомнить Себя…</title>
+<meta name="claude:search" content="Одностраничный сайт-макет программы «Вспомнить Себя…»: тёмный экран с лучом света, мятая золотая бумага, карточки, формат программы, блок «Что произойдёт после участия» на рассвете, форматы работы и анонс будущих экспедиций. Тёмно-коричневый с золотом, плавная прокрутка, пылинки.">
+<style>html,body{margin:0;background:#0A0604}</style>
+<style>
+.mk{--bg:#0A0604;--gold:#E3B865;--gold-l:#F6DF9F;--cream:#F4EAD3;--text:#E3D6BA;--ease:cubic-bezier(.22,.8,.24,1)}
+.mk,.mk *{box-sizing:border-box}
+.mk{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.7 'Montserrat',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.mk .wrap{width:min(960px,calc(100% - 44px));margin:0 auto;position:relative;z-index:2}
+.mk .hd{font-family:'Montserrat',system-ui,sans-serif;font-weight:500;letter-spacing:-.012em;line-height:1.16;color:#fff;margin:0}
+.mk .it{font-family:'Montserrat',system-ui,sans-serif;font-style:normal;font-weight:300;color:var(--gold-l);line-height:1.18;letter-spacing:-.01em;margin:0}
+.mk .hand{font-family:'Ouvality','Marck Script',cursive;font-weight:400;margin:0;line-height:1.1}
+.mk .lb{display:block;font:500 12px/1 'Montserrat',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.mk .ln{display:block}
+.mk .ph{display:inline-block;padding:16px 22px;border:1px dashed rgba(227,184,101,.5);border-radius:18px;color:var(--gold);font-size:15px;line-height:1.5;font-weight:400}
+.mk .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mk .blob{position:absolute;border-radius:50%;will-change:transform}
+.mk .warm{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 70% at 50% 100%,rgba(244,196,104,.5),rgba(196,128,44,.24) 46%,transparent 78%)}
+.mk .b1{width:520px;height:520px;left:-200px;top:6%;background:radial-gradient(circle,rgba(227,184,101,.26),transparent 68%);animation:fl1 28s ease-in-out infinite}
+.mk .b2{width:460px;height:460px;right:-200px;top:38%;background:radial-gradient(circle,rgba(190,120,40,.26),transparent 68%);animation:fl2 32s ease-in-out infinite}
+.mk .b3{width:420px;height:420px;left:10%;top:72%;background:radial-gradient(circle,rgba(246,223,159,.16),transparent 68%);animation:fl1 36s ease-in-out infinite reverse}
+@keyframes fl1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(90px,70px) scale(1.12)}66%{transform:translate(30px,-60px) scale(.94)}}
+@keyframes fl2{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-100px,50px) scale(1.1)}75%{transform:translate(-30px,-80px) scale(.92)}}
+.mk main{position:relative;z-index:1}
+.mk #dust{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.mk .lamp{display:none}
+.mk .defs{position:absolute;width:0;height:0}
+.mk .ray{position:absolute;z-index:1;width:min(150vw,900px);aspect-ratio:742/886;pointer-events:none;mix-blend-mode:screen;opacity:var(--o,0);will-change:opacity}
+.mk .ray i{display:block;width:100%;height:100%;background:var(--u-beam) 0 0/100% 100% no-repeat;transform-origin:0 0;animation:sway 16s ease-in-out infinite;filter:brightness(1.35) saturate(1.25)}
+.mk .ray.m{transform:scaleX(-1)}
+.mk .ray.r1{left:-34%;top:-40px}
+.mk .ray.r2{right:-34%;top:40px}
+.mk .ray.r3{left:-30%;top:-60px}
+.mk .ray.r4{left:-24%;top:-120px}
+.mk .ray.r2 i{animation-delay:-6s}
+.mk .ray.r4 i{animation-delay:-10s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.06)}}
+.mk .sec,.mk .end{overflow:clip}
+.mk .paper{position:absolute;inset:0;pointer-events:none;background:var(--u-paper) 50% 0/cover;opacity:.42;mix-blend-mode:screen;filter:sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(1.15) contrast(1.25);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 76%,transparent 100%)}
+.mk section{position:relative}
+.mk .sec{padding:110px 0}
+.mk .f1{min-height:100svh;padding:64px 0 40px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
+.mk .f1:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020405 56%,rgba(2,4,5,0) 100%)}
+.mk .f1 .hbg{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 100%);mask-image:linear-gradient(180deg,#000 56%,transparent 100%)}
+.mk .f1 .photo{position:absolute;inset:-4% 0;background:var(--u-hero) 50% 0/cover no-repeat;will-change:transform}
+.mk .f1 .top,.mk .f1 .bot{position:relative;z-index:2;width:min(1080px,calc(100% - 44px));margin:0 auto}
+.mk .f1 .small{font:500 13px/1 'Montserrat',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.mk .f1 h1{font-size:clamp(40px,11.2vw,54px);margin-top:16px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.mk .f1 .hand{font-size:clamp(40px,11.4vw,52px);color:#fff;margin-top:10px;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.mk .f1 .cap{margin:0 auto;max-width:28ch;font:400 12.5px/1.75 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#EADFC6;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.mk .who-s .head{text-align:center}
+.mk .who-s h2{font-size:clamp(30px,8.6vw,40px);margin-top:18px}
+.mk .who-s h2 .it{font-size:1.18em;margin-top:6px}
+.mk .stack{margin-top:48px}
+.mk .gcard{position:sticky;top:calc(88px + var(--i)*14px);margin-bottom:11svh;padding:20px 118px 22px 22px;min-height:112px;border-radius:24px;transform-origin:50% 0;text-align:left;
+  background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 1px #fff,0 18px 40px rgba(0,0,0,.4),0 0 40px rgba(227,184,101,.18);
+  opacity:0;filter:blur(8px);transition:opacity 1.2s var(--ease),filter 1.2s var(--ease)}
+.mk .gcard.in{opacity:1;filter:none}
+.mk .gcard:last-child{margin-bottom:0}
+.mk .gcard:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 80% at 8% -10%,rgba(255,255,255,.7),transparent 50%)}
+.mk .gcard .shade{position:absolute;inset:0;border-radius:inherit;background:#0A0604;opacity:0;pointer-events:none;z-index:3}
+.mk .icw{position:absolute;right:16px;top:50%;margin-top:-42px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;z-index:1;background:radial-gradient(circle at 35% 28%,#4A3216,#1C1208 78%);border:1px solid rgba(255,236,196,.6);box-shadow:0 6px 20px rgba(60,35,8,.35),0 0 24px rgba(227,184,101,.35),inset 0 1px 1px rgba(255,255,255,.3)}
+.mk .icw:before,.mk .icw:after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(201,142,45,.75);animation:ripple 3.4s ease-out infinite;pointer-events:none}
+.mk .icw:after{animation-delay:1.7s}
+@keyframes ripple{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.75);opacity:0}}
+.mk .ic{width:56px;height:56px;overflow:visible;filter:drop-shadow(0 0 6px rgba(246,223,159,.6))}
+.mk .ic *{vector-effect:non-scaling-stroke}
+.mk .gcard .num{position:relative;z-index:2;font:500 11px/1 'Montserrat',sans-serif;letter-spacing:.26em;color:#A8721F;opacity:1}
+.mk .gcard p{position:relative;z-index:2;margin:10px 0 0;font:400 clamp(17px,4.7vw,19px)/1.5 'Montserrat',sans-serif;color:#2E2010}
+.mk .spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 40s linear infinite}
+.mk .spin.slow{animation-duration:60s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mk .drift{animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(-40px)}}
+.mk .tilt{transform-box:fill-box;transform-origin:center;animation:tilt 14s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(45deg)}50%{transform:rotate(135deg)}}
+.mk .idea{overflow:clip;text-align:center}
+.mk .orb{position:absolute;left:50%;top:50%;width:min(130vw,980px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--s,.6));opacity:var(--o,.5);background:radial-gradient(circle,rgba(246,223,159,.18),rgba(227,184,101,.12) 34%,transparent 64%);pointer-events:none}
+.mk .idea .lead{margin:32px auto 0;max-width:26ch;font-size:clamp(18px,5vw,22px);line-height:1.55;color:#D6C7A6}
+.mk .idea .big{margin:46px auto 0}
+.mk .idea .big .hd{font-size:clamp(26px,7.4vw,34px)}
+.mk .idea .big .it{font-size:clamp(40px,11.4vw,54px);margin:8px 0 10px}
+.mk .idea .why{margin:56px auto 0;max-width:30ch;font-size:19px;line-height:1.75;color:var(--cream)}
+.mk .steps-s{text-align:center}
+.mk .steps-s h2{font-size:clamp(30px,8.6vw,40px);margin-top:18px}
+.mk .steps-s h2 .it{font-size:1.18em;margin-top:6px}
+.mk .steps{margin-top:64px}
+.mk .step{padding:0 0 60px}
+.mk .step:last-child{padding-bottom:0}
+.mk .step .n{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;font:300 30px/1 'Montserrat',sans-serif;color:var(--gold-l);
+  background:linear-gradient(140deg,rgba(255,238,200,.09),rgba(255,238,200,.02));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,236,196,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 12px 30px rgba(0,0,0,.3)}
+.mk .step h3{margin:22px auto 0;max-width:19ch;font-size:clamp(21px,5.8vw,25px);line-height:1.28}
+.mk .step p{margin:12px auto 0;max-width:30ch;font-size:17px;color:var(--text)}
+.mk .dawn{position:relative;min-height:118svh;display:flex;align-items:flex-end;text-align:center;padding:0 0 70px;overflow:hidden}
+.mk .dawn .dbg{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 78%,transparent 100%)}
+.mk .dawn .img{position:absolute;inset:-6% 0;background:var(--u-sunrise) 50% 14%/cover no-repeat;will-change:transform;filter:brightness(1.16) saturate(1.22) contrast(1.04)}
+.mk .dawn .sun{position:absolute;left:50%;top:30%;width:150vw;max-width:1300px;aspect-ratio:1;margin-left:min(-75vw,-650px);border-radius:50%;background:radial-gradient(circle,rgba(255,244,205,.85),rgba(255,214,130,.38) 30%,transparent 62%);mix-blend-mode:screen;animation:sunpulse 7s ease-in-out infinite}
+@keyframes sunpulse{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.14)}}
+.mk .dawn .rays2{position:absolute;left:50%;top:26%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.34) 0 5deg,transparent 5deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 36%);mask-image:radial-gradient(circle,#000 0,transparent 36%);mix-blend-mode:screen;animation:spin 140s linear infinite;opacity:.8}
+.mk .dawn .glint{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,244,200,.38) 50%,transparent 65%);background-size:260% 100%;mix-blend-mode:screen;animation:glint 9s ease-in-out infinite}
+@keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.mk .dawn .shade2{position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(10,6,4,.5) 70%,rgba(10,6,4,.72) 86%,transparent 100%)}
+.mk .dawn .q .hd{font-size:clamp(25px,7vw,32px)}
+.mk .dawn .q .it{font-size:clamp(40px,11.4vw,54px);margin:8px 0 10px}
+.mk .by{margin:30px auto 0;max-width:34ch}
+.mk .by .nm{display:block;font:500 clamp(20px,5.6vw,24px)/1.2 'Montserrat',sans-serif;letter-spacing:.04em;color:var(--gold-l)}
+.mk .by .ro{display:block;margin-top:10px;font:400 14px/1.6 'Montserrat',sans-serif;color:#EADFC6}
+.mk .end{position:relative;padding:40px 0 90px;text-align:center}
+.mk .endglow{position:absolute;left:50%;bottom:-30%;width:150vw;max-width:1200px;aspect-ratio:1;margin-left:min(-75vw,-600px);border-radius:50%;background:radial-gradient(circle,rgba(255,222,140,.5),rgba(227,170,80,.2) 40%,transparent 66%);animation:sunpulse 8s ease-in-out infinite;pointer-events:none}
+.mk .cta{position:relative;z-index:2;margin:0 auto;max-width:520px;padding:38px 24px 34px;border-radius:32px;background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,0 24px 60px rgba(0,0,0,.45),0 0 80px rgba(227,184,101,.35)}
+.mk .cta .lb{color:#A8721F}
+.mk .cta-t{margin:14px 0 0;font:500 clamp(30px,8.6vw,42px)/1.15 'Montserrat',sans-serif;color:#2E2010;letter-spacing:-.01em}
+.mk .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.mk .chips span{padding:11px 18px;border-radius:999px;border:1px dashed rgba(138,90,22,.55);color:#7A5214;font:500 14px/1 'Montserrat',sans-serif}
+.mk .cta .btn{margin-top:28px;box-shadow:0 12px 30px rgba(120,76,10,.38),inset 0 1px 1px rgba(255,255,255,.7)}
+.mk .ask .hd{font-size:clamp(23px,6.4vw,28px)}
+.mk .ask .it{font-size:clamp(34px,9.4vw,44px);margin-top:8px}
+.mk .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;width:100%;max-width:340px;padding:0 34px;margin-top:30px;border-radius:999px;background:linear-gradient(180deg,#F8E2A0,#DDAE4B);color:#2A1C06;font:600 13px/1 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 50px rgba(227,184,101,.24);transition:transform .5s var(--ease),box-shadow .5s}
+.mk .btn:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(0,0,0,.45),0 0 70px rgba(227,184,101,.38)}
+.mk .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.mk .end .ph{display:block;margin:26px auto 0;max-width:340px}
+.mk.js .rv{opacity:0;transform:translateY(28px);filter:blur(9px);transition:opacity 1.3s var(--ease),transform 1.4s var(--ease),filter 1.2s var(--ease);transition-delay:var(--d,0s)}
+.mk.js .rv.in{opacity:1;transform:none;filter:none}
+@media (min-width:861px){.mk{font-size:19px}
+.mk .sec{padding:170px 0}
+.mk .lamp{display:block;position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:6;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(240,196,102,.12),rgba(240,196,102,.04) 55%,transparent);opacity:0;transition:opacity .8s;will-change:transform}
+.mk .lamp.on{opacity:1}
+.mk .b1{width:760px;height:760px}
+.mk .b2{width:700px;height:700px}
+.mk .f1{padding:0;text-align:left;justify-content:center}
+.mk .f1 .photo{background-size:auto 100%;background-position:100% 0}
+.mk .f1 .top{margin-top:-4vh}
+.mk .f1 .small{font-size:14px}
+.mk .f1 h1{font-size:clamp(54px,6.4vw,96px);margin-top:20px}
+.mk .f1 .hand{font-size:clamp(52px,5.2vw,80px);margin:12px 0 0 .3em}
+.mk .f1 .bot{position:absolute;left:max(22px,calc((100vw - 1080px)/2));bottom:48px;width:auto;margin:0}
+.mk .f1 .cap{margin:0;text-align:left;max-width:34ch}
+.mk .who-s .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:90px;align-items:start;width:min(1120px,calc(100% - 48px))}
+.mk .who-s .head{text-align:left;position:sticky;top:160px}
+.mk .who-s h2{font-size:clamp(40px,4.4vw,60px)}
+.mk .stack{margin-top:0}
+.mk .gcard{top:calc(130px + var(--i)*18px);padding:28px 150px 30px 32px;min-height:140px;margin-bottom:13svh;border-radius:28px}
+.mk .icw{width:104px;height:104px;margin-top:-52px;right:26px}
+.mk .ic{width:70px;height:70px}
+.mk .gcard p{font-size:21px}
+.mk .idea .lead{font-size:30px;max-width:30ch}
+.mk .idea .big{max-width:none}
+.mk .idea .big .hd{font-size:clamp(34px,3.6vw,52px)}
+.mk .idea .big .it{font-size:clamp(60px,7vw,104px)}
+.mk .idea .why{font-size:21px;max-width:36ch}
+.mk .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:100px;width:min(1080px,100%);margin-left:50%;transform:translateX(-50%)}
+.mk .step{padding:0}
+.mk .step h3{font-size:26px}
+.mk .dawn{min-height:135svh;padding-bottom:110px}
+.mk .dawn .img{background-position:50% 32%}
+.mk .dawn .sun{top:14%}
+.mk .dawn .q .hd{font-size:clamp(34px,3.6vw,52px)}
+.mk .dawn .q .it{font-size:clamp(60px,7vw,104px)}
+.mk .ask .hd{font-size:36px}
+.mk .ask .it{font-size:60px}
+.mk .btn{width:auto}}
+@media (prefers-reduced-motion:reduce){.mk,.mk *{animation:none!important;transition:none!important}
+.mk.js .rv,.mk .gcard{opacity:1;transform:none;filter:none}}
+.mk .sec h2,.mk .sec .lead,.mk .idea p,.mk .steps-s h3,.mk .steps-s p{text-shadow:0 1px 14px rgba(20,12,4,.65)}
+.mk .mk h1,.mk .mk h2,.mk .mk h3,.mk .mk p{margin:0;padding:0}
+.mk .mk a{text-decoration:none}
+.mk .mk b{font-weight:600;color:#fff}
+.mk .fmt{text-align:center}
+.mk .fmt h2{font-size:clamp(30px,8.6vw,40px);margin-top:18px}
+.mk .fmt h2 .it{font-size:1.18em;margin-top:6px}
+.mk .fmt-l{margin-top:56px;display:grid;gap:44px}
+.mk .fm{display:grid;justify-items:center;gap:14px}
+.mk .fm .big-n{font:200 clamp(64px,19vw,96px)/1 'Montserrat',sans-serif;letter-spacing:-.03em;background:linear-gradient(160deg,#FFF4CC,#F2C867 55%,#C98A2B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(227,184,101,.28))}
+.mk .fm p{max-width:30ch;font-size:clamp(17px,4.7vw,19px);line-height:1.65;color:var(--text);text-shadow:0 1px 14px rgba(20,12,4,.65)}
+.mk .dawn{display:block;min-height:0;padding:150px 0 90px;align-items:initial}
+.mk .dawn .dbg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%)}
+.mk .dawn .shade2{background:linear-gradient(180deg,rgba(10,6,4,.45) 0,rgba(10,6,4,.45) 24%,rgba(10,6,4,.55) 66%,rgba(10,6,4,.78) 90%,transparent 100%)}
+.mk .aft h2{font-size:clamp(27px,7.4vw,36px);line-height:1.2;text-shadow:0 2px 24px rgba(10,6,4,.8)}
+.mk .aft h2 .it{font-size:1.1em;margin-top:6px;color:#FFF1C4;text-shadow:0 2px 24px rgba(10,6,4,.85)}
+.mk .aft-l{margin:44px auto 0;max-width:560px;display:grid;gap:12px;text-align:left}
+.mk .ar{padding:18px 22px;border-radius:22px;background:rgba(14,8,4,.52);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,236,196,.14);box-shadow:0 14px 34px rgba(0,0,0,.28);font-size:clamp(16px,4.5vw,18px);line-height:1.55;color:#F4EAD3}
+.mk .ar b{color:var(--gold-l)}
+.mk .dawn .q{margin-top:110px}
+.mk .way{text-align:center}
+.mk .way h2{font-size:clamp(30px,8.6vw,40px);margin-top:18px}
+.mk .way h2 .it{font-size:1.18em;margin-top:6px}
+.mk .way-l{margin:52px auto 0;max-width:560px;display:grid;gap:16px;text-align:left}
+.mk .wc{position:relative;padding:24px 24px 26px;border-radius:26px;background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,0 18px 40px rgba(0,0,0,.35),0 0 40px rgba(227,184,101,.14);color:#2E2010;overflow:hidden}
+.mk .wc:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 80% at 8% -10%,rgba(255,255,255,.7),transparent 50%)}
+.mk .wc>*{position:relative}
+.mk .wc .num{display:block;font:500 11px/1 'Montserrat',sans-serif;letter-spacing:.26em;color:#A8721F}
+.mk .wc h3{margin-top:12px;font:500 clamp(21px,5.8vw,25px)/1.25 'Montserrat',sans-serif;color:#2E2010;letter-spacing:-.01em}
+.mk .wc p{margin-top:10px;font-size:clamp(16px,4.4vw,17px);line-height:1.6;color:#4A3820}
+.mk .wc .ph{margin-top:12px;padding:10px 16px;border-color:rgba(138,90,22,.5);color:#7A5214;font-size:14px}
+.mk .exp{text-align:center}
+.mk .exp h2{font-size:clamp(30px,8.6vw,40px);margin-top:18px}
+.mk .exp h2 .it{font-size:1.18em;margin-top:6px}
+.mk .exp-l{margin:52px auto 0;max-width:560px;display:grid;gap:16px;text-align:left}
+.mk .xp{position:relative;padding:26px 24px 28px;border-radius:28px;background:linear-gradient(150deg,rgba(255,238,200,.1),rgba(255,238,200,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,236,196,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.3)}
+.mk .xp .st{display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(227,184,101,.14);border:1px solid rgba(227,184,101,.4);font:500 11px/1 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+.mk .xp h3{margin-top:16px;font:500 clamp(24px,6.6vw,30px)/1.2 'Montserrat',sans-serif;color:#fff}
+.mk .xp h3 .it{display:block;margin-top:4px}
+.mk .xp p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--text)}
+.mk .xp.ghost{background:none;border:1px dashed rgba(227,184,101,.4);box-shadow:none;text-align:center;color:var(--gold);font-size:15px;line-height:1.55;padding:22px 24px}
+@media (min-width:861px){.mk .fmt-l{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:90px;width:min(1080px,100%);margin-left:50%;transform:translateX(-50%)}
+.mk .fm .big-n{font-size:clamp(88px,9vw,128px)}
+.mk .fm p{font-size:19px}
+.mk .aft h2{font-size:clamp(34px,3.4vw,50px)}
+.mk .aft-l{max-width:720px;gap:14px}
+.mk .ar{font-size:20px;padding:22px 30px}
+.mk .way-l{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:min(1000px,100%);margin-left:50%;transform:translateX(-50%)}
+.mk .wc{padding:30px 32px 32px}
+.mk .wc h3{font-size:27px}
+.mk .exp-l{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:min(1000px,100%);margin-left:50%;transform:translateX(-50%)}
+.mk .xp h3{font-size:34px}
+.mk .dawn{padding:200px 0 120px}
+.mk .dawn .q{margin-top:150px}}
+.mk{position:relative;clip-path:inset(0);background:#0A0604}
+.mk *{box-sizing:border-box}
+</style></head><body>
+<div class="mk" id="mk">
+<svg class="defs" aria-hidden="true"><defs>
+<linearGradient id="mkgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".55" stop-color="#F2C867"/><stop offset="1" stop-color="#D9962F"/></linearGradient>
+</defs></svg>
+<div class="bgfx" aria-hidden="true"><div class="blob b1" id="b1"></div><div class="blob b2" id="b2"></div><div class="blob b3"></div><div class="warm" id="warm"></div></div>
+<div class="lamp" id="lamp" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<main>
+  <section class="f1" id="s1">
+    <div class="hbg"><div class="photo" id="photo" role="img" aria-label="Татьяна Масликова в луче света"></div></div>
+    <div class="top" id="htop">
+      <div class="small rv">Программа</div>
+      <h1 class="hd rv" style="--d:.12s">Вспомнить Себя…</h1>
+      <p class="hand rv" style="--d:.26s">с Татьяной Масликовой</p>
+    </div>
+    <div class="bot">
+      <p class="cap rv" style="--d:.5s">Для тех, кто устал побеждать через стресс и напряжение</p>
+    </div>
+  </section>
+
+  <section class="sec who-s">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="ray r1" data-o=".5" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <div class="head">
+        <span class="lb rv">Для кого</span>
+        <h2 class="hd"><span class="ln rv" style="--d:.1s">Для кого</span><span class="it ln rv" style="--d:.24s">эта программа</span></h2>
+      </div>
+      <div class="stack" id="stack">
+        <article class="gcard" style="--i:0"><span class="icw"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="6" fill="#FFF0BE"/><g class="spin"><circle cx="50" cy="50" r="10" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><circle cx="50" cy="50" r="21" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="24 9"/><circle cx="50" cy="50" r="43" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="9 13"/></g></svg></span><span class="num">01</span><p>ТОП-менеджеры, предприниматели и лидеры, которые чувствуют истощение, даже на пике успеха.</p><i class="shade"></i></article>
+        <article class="gcard" style="--i:1"><span class="icw"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="mkc2"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#mkc2)"><g class="drift"><polyline points="-40,20 -36,27.1 -32,31.4 -28,31.4 -24,27.1 -20,20 -16,12.9 -12,8.6 -8,8.6 -4,12.9 0,20 4,27.1 8,31.4 12,31.4 16,27.1 20,20 24,12.9 28,8.6 32,8.6 36,12.9 40,20 44,27.1 48,31.4 52,31.4 56,27.1 60,20 64,12.9 68,8.6 72,8.6 76,12.9 80,20 84,27.1 88,31.4 92,31.4 96,27.1 100,20 104,12.9 108,8.6 112,8.6 116,12.9 120,20 124,27.1 128,31.4 132,31.4 136,27.1 140,20" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><polyline points="-40,40.8 -36,43.7 -32,43.3 -28,39.8 -24,34.4 -20,29.2 -16,26.3 -12,26.7 -8,30.2 -4,35.6 0,40.8 4,43.7 8,43.3 12,39.8 16,34.4 20,29.2 24,26.3 28,26.7 32,30.2 36,35.6 40,40.8 44,43.7 48,43.3 52,39.8 56,34.4 60,29.2 64,26.3 68,26.7 72,30.2 76,35.6 80,40.8 84,43.7 88,43.3 92,39.8 96,34.4 100,29.2 104,26.3 108,26.7 112,30.2 116,35.6 120,40.8 124,43.7 128,43.3 132,39.8 136,34.4 140,29.2" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><polyline points="-40,55.9 -36,55.4 -32,52.8 -28,49.1 -24,45.8 -20,44.1 -16,44.6 -12,47.2 -8,50.9 -4,54.2 0,55.9 4,55.4 8,52.8 12,49.1 16,45.8 20,44.1 24,44.6 28,47.2 32,50.9 36,54.2 40,55.9 44,55.4 48,52.8 52,49.1 56,45.8 60,44.1 64,44.6 68,47.2 72,50.9 76,54.2 80,55.9 84,55.4 88,52.8 92,49.1 96,45.8 100,44.1 104,44.6 108,47.2 112,50.9 116,54.2 120,55.9 124,55.4 128,52.8 132,49.1 136,45.8 140,44.1" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><polyline points="-40,67.6 -36,66.2 -32,64.4 -28,62.8 -24,62 -20,62.4 -16,63.8 -12,65.6 -8,67.2 -4,68 0,67.6 4,66.2 8,64.4 12,62.8 16,62 20,62.4 24,63.8 28,65.6 32,67.2 36,68 40,67.6 44,66.2 48,64.4 52,62.8 56,62 60,62.4 64,63.8 68,65.6 72,67.2 76,68 80,67.6 84,66.2 88,64.4 92,62.8 96,62 100,62.4 104,63.8 108,65.6 112,67.2 116,68 120,67.6 124,66.2 128,64.4 132,62.8 136,62 140,62.4" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><polyline points="-40,80 -36,80 -32,80 -28,80 -24,80 -20,80 -16,80 -12,80 -8,80 -4,80 0,80 4,80 8,80 12,80 16,80 20,80 24,80 28,80 32,80 36,80 40,80 44,80 48,80 52,80 56,80 60,80 64,80 68,80 72,80 76,80 80,80 84,80 88,80 92,80 96,80 100,80 104,80 108,80 112,80 116,80 120,80 124,80 128,80 132,80 136,80 140,80" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></g></g></svg></span><span class="num">02</span><p>Те, у кого появилось равнодушие к деньгам, целям и победам.</p><i class="shade"></i></article>
+        <article class="gcard" style="--i:2"><span class="icw"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><rect class="tilt" x="9" y="9" width="15" height="15" rx="3" fill="url(#mkgg)"/><rect x="33" y="9" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="57" y="9" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="81" y="9" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="9" y="33" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect class="tilt" x="33" y="33" width="15" height="15" rx="3" fill="url(#mkgg)"/><rect x="57" y="33" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="81" y="33" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="9" y="57" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="33" y="57" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect class="tilt" x="57" y="57" width="15" height="15" rx="3" fill="url(#mkgg)"/><rect x="81" y="57" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="9" y="81" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="33" y="81" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect x="57" y="81" width="15" height="15" rx="3" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><rect class="tilt" x="81" y="81" width="15" height="15" rx="3" fill="url(#mkgg)"/></svg></span><span class="num">03</span><p>Кто больше не хочет действовать через «надо», опираясь на старые стратегии.</p><i class="shade"></i></article>
+        <article class="gcard" style="--i:3"><span class="icw"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><g class="spin slow"><path d="M53,50 L53.3,50.4 L53.6,50.9 L53.8,51.4 L53.9,52.1 L54,52.7 L53.9,53.4 L53.7,54.1 L53.4,54.8 L52.9,55.5 L52.4,56.2 L51.7,56.7 L51,57.3 L50.1,57.7 L49.1,58 L48.1,58.2 L47,58.2 L45.9,58.1 L44.7,57.9 L43.6,57.5 L42.5,56.9 L41.4,56.1 L40.4,55.3 L39.5,54.2 L38.8,53 L38.1,51.7 L37.6,50.3 L37.3,48.8 L37.2,47.2 L37.3,45.5 L37.6,43.9 L38.1,42.3 L38.9,40.7 L39.8,39.1 L41,37.7 L42.4,36.4 L43.9,35.3 L45.6,34.3 L47.5,33.5 L49.4,33 L51.5,32.7 L53.7,32.6 L55.8,32.8 L58,33.3 L60.1,34.1 L62.2,35.2 L64.1,36.5 L65.9,38.1 L67.6,39.9 L69,41.9 L70.2,44.1 L71.1,46.5 L71.7,49.1 L72,51.7 L72,54.4 L71.7,57.1 L71,59.8 L70,62.4 L68.6,65 L66.9,67.3 L65,69.5 L62.7,71.5 L60.2,73.2 L57.4,74.6 L54.5,75.6 L51.4,76.4 L48.2,76.7 L45,76.7 L41.7,76.2 L38.5,75.4 L35.4,74.1 L32.4,72.5 L29.5,70.4 L27,68.1 L24.7,65.4 L22.7,62.4 L21,59.1" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><path d="M21,59.1 L19.8,55.6 L19,52 L18.6,48.3 L18.7,44.5 L19.2,40.6 L20.2,36.9 L21.7,33.2 L23.6,29.7 L26,26.5 L28.8,23.5 L31.9,20.8 L35.4,18.6 L39.1,16.7 L43.1,15.3 L47.3,14.3 L51.6,13.9 L56,14 L60.3,14.6 L64.6,15.8 L68.8,17.5 L72.8,19.7 L76.5,22.4 L79.9,25.5 L82.9,29.1 L85.5,33 L87.6,37.3 L89.2,41.8 L90.3,46.5 L90.8,51.4 L90.7,56.3 L90,61.2 L88.7,66.1 L86.8,70.8 L84.3,75.2 L81.3,79.4 L77.8,83.2 L73.8,86.6 L69.4,89.5 L64.7,91.9 L59.6,93.7 L54.4,94.9 L49,95.5 L43.5,95.4 L38,94.6" fill="none" stroke="url(#mkgg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" stroke-dasharray="1 8"/></g></svg></span><span class="num">04</span><p>Кто чувствует, что привычные способы восстановления уже «не работают».</p><i class="shade"></i></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec idea" id="idea">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <div class="ray r2 m" data-o=".62" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <span class="lb rv">В чём идея</span>
+      <p class="it lead rv" style="--d:.1s">Вы достигли многого — через контроль, перфекционизм и хронический стресс.</p>
+      <div class="big">
+        <span class="hd ln rv" style="--d:.05s">Эта программа&nbsp;—</span>
+        <span class="it ln rv" style="--d:.2s">не про борьбу,</span>
+        <span class="hd ln rv" style="--d:.35s">а про осознанное управление вашей жизненной энергией.</span>
+      </div>
+      <p class="why rv" style="--d:.1s">Мы работаем не со следствием (выгоранием), а с причиной — устаревшими «алгоритмами выживания», записанными в теле и нервной системе.</p>
+    </div>
+  </section>
+
+  <section class="sec fmt" id="format">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="ray r4 m" data-o=".6" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <span class="lb rv">Формат</span>
+      <h2 class="hd"><span class="ln rv" style="--d:.1s">Формат</span><span class="it ln rv" style="--d:.24s">программы</span></h2>
+      <div class="fmt-l">
+        <div class="fm"><span class="big-n rv">6</span><p class="rv" style="--d:.12s"><b>6 недель персональной работы</b> направленной на глубокое изменение вашего состояния.</p></div>
+        <div class="fm"><span class="big-n rv">30</span><p class="rv" style="--d:.12s"><b>30-минутные телесные практики каждый день</b> — легко встраиваются в плотный график.</p></div>
+        <div class="fm"><span class="big-n rv">4+2</span><p class="rv" style="--d:.12s"><b>Личная ежедневная поддержка</b> Татьяны Масликовой в течение 4 недель + 2 недели самостоятельной интеграции с возможностью быть на связи по любому вопросу в течение программы.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec steps-s">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="ray r3" data-o=".74" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <span class="lb rv">Работа</span>
+      <h2 class="hd"><span class="ln rv" style="--d:.1s">Глубокая</span><span class="it ln rv" style="--d:.24s">системная работа</span></h2>
+      <div class="steps">
+        <div class="step"><div class="n rv">1</div><h3 class="hd rv" style="--d:.1s">Разблокировка жизненной энергии</h3><p class="rv" style="--d:.2s">Энергия, как в 25, но с мудростью и ясностью зрелости.</p></div>
+        <div class="step"><div class="n rv">2</div><h3 class="hd rv" style="--d:.1s">Уникальность, как естественный стратегический актив</h3><p class="rv" style="--d:.2s">Работа с вашим индивидуальным почерком лидерства.</p></div>
+        <div class="step"><div class="n rv">3</div><h3 class="hd rv" style="--d:.1s">Горный Алтай</h3><p class="rv" style="--d:.2s">Сакральное путешествие, раскрывающее глубинный смысл, доступно после первой ступени.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dawn">
+    <div class="dbg"><div class="img" id="dimg"></div><div class="rays2"></div><div class="sun"></div><div class="glint"></div><div class="shade2"></div></div>
+    <div class="wrap aft">
+      <h2 class="hd"><span class="ln rv">Что произойдёт после участия</span><span class="it ln rv" style="--d:.18s">в этой программе:</span></h2>
+      <div class="aft-l">
+        <p class="ar rv"><b>«Перепрошивка»</b> вашего внутреннего биокомпьютера: вместо реактивности — осознанность.</p>
+        <p class="ar rv">Разблокировка вашей жизненной <b>Энергии</b> в теле.</p>
+        <p class="ar rv"><b>Осознание и Освобождение</b> от бессознательных паттернов напряжения, тревоги, борьбы.</p>
+        <p class="ar rv">Настройка дыхания — как источника силы, а не напряжения.</p>
+        <p class="ar rv"><b>Возвращение Свободы Быть Собой</b></p>
+      </div>
+      <div class="q">
+        <span class="hd ln rv">«Вы больше не выживаете — вы управляете</span>
+        <span class="it ln rv" style="--d:.18s">искренне</span>
+        <span class="hd ln rv" style="--d:.34s">и Уникально своей Жизнью»</span>
+      </div>
+      <p class="by rv" style="--d:.1s"><span class="nm">Татьяна Масликова</span><span class="ro">Психолог, СВТ-сертифицированный терапевт по биоэнергетическому анализу в работе с телом</span></p>
+    </div>
+  </section>
+
+  <section class="sec way" id="way">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="ray r1" data-o=".5" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <span class="lb rv">Форматы работы</span>
+      <h2 class="hd"><span class="ln rv" style="--d:.1s">Как можно</span><span class="it ln rv" style="--d:.24s">работать со мной</span></h2>
+      <div class="way-l">
+        <article class="wc rv"><span class="num">01</span><h3>Диагностическое интервью</h3><p>Находим вашу точку А — соответствие сегодняшнему «здесь и сейчас» — и вместе формулируем точку Б: куда вы хотите прийти. По итогам Татьяна предлагает, чем может помочь.</p></article>
+        <article class="wc rv" style="--d:.08s"><span class="num">02</span><h3>Индивидуальные сессии</h3><span class="ph">[описание от Татьяны]</span></article>
+        <article class="wc rv" style="--d:.16s"><span class="num">03</span><h3>Терапевтические группы</h3><span class="ph">[описание от Татьяны]</span></article>
+        <article class="wc rv" style="--d:.24s"><span class="num">04</span><h3>Регрессия в сопровождении</h3><span class="ph">[описание от Татьяны]</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec exp" id="expeditions">
+    <div class="ray r2 m" data-o=".5" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <span class="lb rv">Скоро</span>
+      <h2 class="hd"><span class="ln rv" style="--d:.1s">Мои следующие</span><span class="it ln rv" style="--d:.24s">экспедиции</span></h2>
+      <div class="exp-l">
+        <!-- Чтобы добавить новую экспедицию: скопируйте целиком блок <article class="xp"> … </article>, поменяйте название, статус и описание. -->
+        <article class="xp rv"><span class="st">Скоро анонс</span><h3>Экспедиция<span class="it">к центру себя</span></h3><p>Даты и подробности появятся здесь.</p></article>
+        <article class="xp ghost rv" style="--d:.1s">Здесь появится следующая экспедиция</article>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <div class="endglow" aria-hidden="true"></div>
+    <div class="ray r4" data-o=".7" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <div class="cta rv">
+        <span class="lb">Первый шаг</span>
+        <h2 class="cta-t">Вспомнить Себя…</h2>
+        <a class="btn" href="#contact">Связаться</a>
+        <div class="chips"><span>[Telegram]</span><span>[WhatsApp]</span><span>[Почта]</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+window.MK_ASSETS={hero:'assets/hero-beam.jpg',beam:'assets/beam.webp',paper:'assets/paper.jpg',sunrise:'assets/sunrise.jpg',font:'assets/Ouvality.ttf'};
+(function(){
+  var root=document.getElementById('mk');if(!root)return;
+  var A=window.MK_ASSETS||{};
+  function set(k,v){if(v)root.style.setProperty('--u-'+k,'url("'+v+'")')}
+  set('hero',A.hero);set('beam',A.beam);set('paper',A.paper);set('sunrise',A.sunrise);
+  if(A.font&&window.FontFace){try{new FontFace('Ouvality','url("'+A.font+'")').load().then(function(f){document.fonts.add(f)}).catch(function(){})}catch(e){}}
+  if(!document.getElementById('mk-gf')){var l=document.createElement('link');l.id='mk-gf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap';document.head.appendChild(l);}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var $=function(s){return [].slice.call(root.querySelectorAll(s))};
+  try{
+    if('IntersectionObserver' in window){
+      root.classList.add('js');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+      $('.rv,.gcard').forEach(function(el){io.observe(el);});
+      setTimeout(function(){$('.rv,.gcard').forEach(function(el){el.classList.add('in');});},7000);
+    }
+  }catch(e){}
+  var warm=document.getElementById('warm'),rays=$('.ray'),cards=$('.gcard'),photo=document.getElementById('photo'),htop=document.getElementById('htop'),
+      dimg=document.getElementById('dimg'),orb=document.getElementById('orb'),idea=document.getElementById('idea'),
+      b1=document.getElementById('b1'),b2=document.getElementById('b2'),dawn=root.querySelector('.dawn');
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function frame(){
+    var vh=window.innerHeight,rr=root.getBoundingClientRect(),y=-rr.top;
+    cards.forEach(function(c,i){
+      var n=cards[i+1];if(!n){return}
+      var cr=c.getBoundingClientRect(),nr=n.getBoundingClientRect();
+      var gap=nr.top-cr.top, t=clamp(1-(gap-22)/(cr.height*.85),0,1);
+      c.style.transform='scale('+(1-.05*t).toFixed(4)+')';
+      c.lastElementChild.style.opacity=(.7*t).toFixed(3);
+    });
+    var dh=rr.height-vh,pp=dh>0?clamp(y/dh,0,1):0;
+    warm.style.opacity=(Math.pow(pp,1.2)*.95).toFixed(3);
+    root.style.backgroundColor='rgb('+Math.round(10+30*pp)+','+Math.round(6+18*pp)+','+Math.round(4+6*pp)+')';
+    rays.forEach(function(r){var sr=r.parentNode.getBoundingClientRect();var c=(sr.top+Math.min(sr.height,vh)/2)/vh;var k=clamp(1-Math.abs(c-.5)*1.5,0,1);k=k*k*(3-2*k);r.style.setProperty('--o',(parseFloat(r.getAttribute('data-o'))*k).toFixed(3));});
+    if(!reduce){
+      photo.style.transform='translate3d(0,'+clamp(y*.22,0,vh).toFixed(1)+'px,0)';
+      var f=clamp(1-y/(vh*.7),0,1);htop.style.opacity=f;
+      b1.style.marginTop=(-y*.06)+'px';b2.style.marginTop=(-y*.1)+'px';
+      var ir=idea.getBoundingClientRect(),k=1-Math.abs(((ir.top+ir.height/2)/vh)-.5)*1.2;k=clamp(k,0,1);
+      orb.style.setProperty('--s',(.55+.55*k).toFixed(3));orb.style.setProperty('--o',(.25+.75*k).toFixed(3));
+      var dr=dawn.getBoundingClientRect();
+      dimg.style.transform='translate3d(0,'+(clamp(-dr.top,-vh,vh)*.12).toFixed(1)+'px,0)';
+    }
+  }
+  var tick=false;
+  function req(){if(!tick){tick=true;requestAnimationFrame(function(){frame();tick=false;});}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);frame();
+  var lamp=document.getElementById('lamp');
+  if(lamp&&!reduce&&window.matchMedia('(hover:hover) and (min-width:861px)').matches){
+    var x=innerWidth/2,y2=innerHeight/2,tx=x,ty=y2,run=false;
+    function loop(){x+=(tx-x)*.08;y2+=(ty-y2)*.08;lamp.style.transform='translate('+x+'px,'+y2+'px)';
+      if(Math.abs(tx-x)>.4||Math.abs(ty-y2)>.4)requestAnimationFrame(loop);else run=false;}
+    window.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;lamp.classList.add('on');if(!run){run=true;requestAnimationFrame(loop);}});
+    document.addEventListener('mouseleave',function(){lamp.classList.remove('on');});
+  }
+  /* пылинки: рисуем только пока блок на экране */
+  var c=document.getElementById('dust');if(!c||reduce)return;
+  var cx=c.getContext('2d'),w,h,d=Math.min(devicePixelRatio||1,2),P=[],N=innerWidth<700?55:110;
+  function rs(){w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;cx.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
+  function mk(i){return{x:Math.random()*w,y:i?Math.random()*h:h+10,r:Math.random()*1.9+.4,vy:-(Math.random()*.28+.06),vx:(Math.random()-.5)*.22,ph:Math.random()*6.28,sp:Math.random()*.012+.004,a:Math.random()*.55+.25}}
+  for(var i=0;i<N;i++)P.push(mk(1));
+  function t(){var rr=root.getBoundingClientRect();
+    if(rr.bottom>0&&rr.top<innerHeight){cx.clearRect(0,0,w,h);for(var i=0;i<N;i++){var p=P[i];p.ph+=p.sp;p.x+=p.vx+Math.sin(p.ph)*.25;p.y+=p.vy;
+    if(p.y<-10||p.x<-10||p.x>w+10)P[i]=mk(0);var al=p.a*(.55+.45*Math.sin(p.ph*3));
+    var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(255,240,190,'+al+')');g.addColorStop(1,'rgba(255,210,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.283);cx.fill()}}
+    requestAnimationFrame(t)}t();
+})();
+
+</script></body></html>
