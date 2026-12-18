@@ -327,7 +327,6 @@ $$('[data-buy]').forEach(function(b){b.onclick=function(){open('#ovBuy')}});
 $$('[data-msg]').forEach(function(b){b.onclick=function(e){e.preventDefault();toast('Здесь будет ссылка на мессенджер Татьяны')}});
 $('#demoMail').onclick=function(){S.order={name:'Анна',email:'anna@example.com',paid:true,date:Date.now(),pass:genPass()};save(S);close();fillMail();open('#ovMail')};
 function fillMail(){var o=S.order;$('#mTo').textContent=o.email;$('#mName').textContent=o.name;$('#mLogin').textContent=o.email;$('#mPass').textContent=o.pass}
-$('#openMail').onclick=function(){close();fillMail();open('#ovMail')};
 $('#mGo').onclick=function(){close();$('#lEmail').value=S.order.email;$('#lPass').value=S.order.pass;location.hash='#login';if(location.hash==='#login')route();toast('Данные из письма подставлены')};
 /* login */
 $('#loginForm').onsubmit=function(e){e.preventDefault();
