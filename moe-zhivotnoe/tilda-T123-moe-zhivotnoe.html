@@ -159,7 +159,7 @@ input:focus{border-color:#C98A2B;box-shadow:0 0 0 3px rgba(227,184,101,.35)}
 <div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
 <canvas id="dust" aria-hidden="true"></canvas>
 
-<div class="demo"><span><b>Демо-прототип</b> · оплата и письма имитируются</span><button id="resetDemo">Сбросить демо</button></div>
+<div class="demo"><span><b>Демо-прототип</b> · после оплаты в мессенджере доступ приходит на почту</span><button id="resetDemo">Сбросить демо</button></div>
 
 <!-- LANDING -->
 <div class="page on" id="pg-land">
@@ -262,36 +262,14 @@ input:focus{border-color:#C98A2B;box-shadow:0 0 0 3px rgba(227,184,101,.35)}
 </div>
 
 <!-- BUY MODAL -->
-<div class="ov" id="ovBuy"><div class="modal" id="mBuy">
+<div class="ov" id="ovBuy"><div class="modal c" id="mBuy" style="text-align:center">
   <button class="x" data-close aria-label="Закрыть">×</button>
-  <div class="steps"><i class="on"></i><i></i><i></i></div>
-  <div id="s1">
-    <h3>Получить практику</h3><p class="sub">Оставьте имя и email: на него придёт доступ в личный кабинет.</p>
-    <form id="f1" novalidate>
-      <label>Ваше имя<input type="text" id="bName" autocomplete="given-name"></label>
-      <label>Email<input type="email" id="bEmail" autocomplete="email"></label>
-      <label class="chk"><input type="checkbox" id="bOk"><span>Согласна(ен) на обработку персональных данных и с условиями оферты</span></label>
-      <div class="err" id="bErr"></div>
-      <button class="btn" type="submit">Перейти к оплате</button>
-    </form>
-  </div>
-  <div id="s2" hidden>
-    <h3>Оплата</h3><p class="sub">Имитация платёжной страницы. Реальные карты не нужны.</p>
-    <div class="sum"><span>Практика «Моё животное»</span><b class="PRICE"></b></div>
-    <form id="f2" novalidate>
-      <label>Номер карты<input type="text" id="cn" inputmode="numeric" value="4242 4242 4242 4242"></label>
-      <div class="row2"><label>Срок<input type="text" value="12/30"></label><label>CVC<input type="text" value="123"></label></div>
-      <button class="btn" type="submit">Оплатить</button>
-    </form>
-    <p class="paynote">В боевой версии здесь откроется виджет ЮKassa / CloudPayments / Tilda Pay</p>
-  </div>
-  <div id="s2b" hidden class="c"><div class="spinner"></div><p class="sub" style="text-align:center">Проводим платёж…</p></div>
-  <div id="s3" hidden class="c" style="text-align:center">
-    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#F6DF9F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h3>Оплата прошла</h3><p class="sub">Мы отправили письмо с логином и паролем на <b id="sMail"></b>.</p>
-    <button class="btn" id="openMail">Открыть письмо</button>
-    <p class="paynote">Это имитация: на настоящую почту письмо не уходит</p>
-  </div>
+  <h3>Получить практику</h3>
+  <p class="sub">Оплата проходит в личной переписке с Татьяной. После оплаты логин и пароль придут на вашу почту.</p>
+  <a class="btn" href="#" data-msg style="margin-top:22px">[Telegram]</a>
+  <a class="btn" href="#" data-msg style="margin-top:12px">[WhatsApp]</a>
+  <p class="paynote" style="margin-top:22px">Только для демо</p>
+  <button class="btn ghost sm" id="demoMail" style="color:#7A5214;border-color:rgba(138,90,22,.5);width:100%">Показать, что придёт после оплаты</button>
 </div></div>
 
 <!-- MAIL -->
@@ -343,18 +321,9 @@ $$('.ov').forEach(function(o){o.addEventListener('mousedown',function(e){if(e.ta
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 function step(n){['s1','s2','s2b','s3'].forEach(function(id){$('#'+id).hidden=id!==n});
   var idx={s1:0,s2:1,s2b:1,s3:2}[n];$$('#mBuy .steps i').forEach(function(i,k){i.classList.toggle('on',k<=idx)})}
-$$('[data-buy]').forEach(function(b){b.onclick=function(){
-  if(S.order&&S.order.paid){toast('Практика уже куплена. Откройте личный кабинет.');location.hash=S.session?'#cabinet':'#login';return}
-  step('s1');open('#ovBuy');setTimeout(function(){$('#bName').focus()},50)}});
-$('#f1').onsubmit=function(e){e.preventDefault();
-  var n=$('#bName').value.trim(),m=$('#bEmail').value.trim(),err=$('#bErr');
-  if(!n){err.textContent='Укажите имя';return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){err.textContent='Проверьте email';return}
-  if(!$('#bOk').checked){err.textContent='Нужно согласие на обработку данных';return}
-  err.textContent='';S.order={name:n,email:m,paid:false};save(S);step('s2')};
-$('#f2').onsubmit=function(e){e.preventDefault();step('s2b');
-  setTimeout(function(){S.order.paid=true;S.order.date=Date.now();S.order.pass=genPass();S.mailSent=true;save(S);
-    $('#sMail').textContent=S.order.email;step('s3')},1800)};
+$$('[data-buy]').forEach(function(b){b.onclick=function(){open('#ovBuy')}});
+$$('[data-msg]').forEach(function(b){b.onclick=function(e){e.preventDefault();toast('Здесь будет ссылка на мессенджер Татьяны')}});
+$('#demoMail').onclick=function(){S.order={name:'Анна',email:'anna@example.com',paid:true,date:Date.now(),pass:genPass()};save(S);close();fillMail();open('#ovMail')};
 function fillMail(){var o=S.order;$('#mTo').textContent=o.email;$('#mName').textContent=o.name;$('#mLogin').textContent=o.email;$('#mPass').textContent=o.pass}
 $('#openMail').onclick=function(){close();fillMail();open('#ovMail')};
 $('#mGo').onclick=function(){close();$('#lEmail').value=S.order.email;$('#lPass').value=S.order.pass;location.hash='#login';if(location.hash==='#login')route();toast('Данные из письма подставлены')};
