@@ -1,0 +1,397 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap">
+<style>
+@font-face{font-family:Ouvality;src:url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/Ouvality.ttf)}
+:root{--bg:#0A0604;--gold:#E3B865;--gold-l:#F6DF9F;--cream:#F4EAD3;--text:#E3D6BA;--ink:#2E2010;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.hd{font-weight:500;letter-spacing:-.012em;line-height:1.16;color:#fff}
+.it{font-weight:300;color:var(--gold-l);line-height:1.18;display:block}
+.hand{font-family:Ouvality,'Marck Script',cursive;font-weight:400;line-height:1.1}
+.lb{display:block;font:500 12px/1 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.wrap{width:min(960px,calc(100% - 44px));margin:0 auto;position:relative;z-index:2}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%}
+.b1{width:620px;height:620px;left:-220px;top:6%;background:radial-gradient(circle,rgba(227,184,101,.24),transparent 68%);animation:fl1 28s ease-in-out infinite}
+.b2{width:560px;height:560px;right:-220px;top:42%;background:radial-gradient(circle,rgba(190,120,40,.24),transparent 68%);animation:fl1 34s ease-in-out infinite reverse}
+@keyframes fl1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(90px,70px) scale(1.12)}66%{transform:translate(30px,-60px) scale(.94)}}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+section{position:relative}
+.paper{position:absolute;inset:0;pointer-events:none;background:url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/paper.jpg) 50% 0/cover;opacity:.4;mix-blend-mode:screen;filter:sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(1.15) contrast(1.25);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 76%,transparent)}
+.ray{position:absolute;z-index:1;width:min(150vw,860px);aspect-ratio:742/886;pointer-events:none;mix-blend-mode:screen;opacity:var(--o,0)}
+.ray i{display:block;width:100%;height:100%;background:url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/beam.webp) 0 0/100% 100% no-repeat;transform-origin:0 0;animation:sway 16s ease-in-out infinite;filter:brightness(1.35) saturate(1.25)}
+.ray.m{transform:scaleX(-1)}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.06)}}
+.sec{padding:100px 0;overflow:clip}
+.sec.tc{text-align:center}
+/* demo bar */
+.demo{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;gap:14px;justify-content:center;align-items:center;padding:8px 14px;background:rgba(10,6,4,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,184,101,.2);font-size:12px;letter-spacing:.04em;color:#CDBE9C}
+.demo b{color:var(--gold-l);font-weight:500}
+.demo button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.nav{position:absolute;z-index:20;left:0;right:0;top:44px}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font:500 12px/1 Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-decoration:none}
+.navbtn{all:unset;cursor:pointer;font:500 12px/1 Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);padding:11px 18px;border:1px solid rgba(227,184,101,.45);border-radius:999px;background:rgba(10,6,4,.35);backdrop-filter:blur(6px)}
+.navbtn:hover{background:rgba(227,184,101,.15)}
+/* buttons */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 36px;border-radius:999px;background:linear-gradient(180deg,#F8E2A0,#DDAE4B);color:#2A1C06;font:600 13px/1 Montserrat;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 50px rgba(227,184,101,.24),inset 0 1px 1px rgba(255,255,255,.7);transition:transform .5s var(--ease),box-shadow .5s,opacity .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(0,0,0,.45),0 0 70px rgba(227,184,101,.38)}
+.btn:focus-visible,.navbtn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.ghost{background:none;color:var(--gold-l);border:1px solid rgba(227,184,101,.5);box-shadow:none}
+.btn.sm{min-height:48px;padding:0 26px;font-size:12px}
+/* hero */
+.f1{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:110px 0 60px}
+.f1 .hbg{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.f1 .photo{position:absolute;inset:-4% 0;background:url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/hero-beam.jpg) 50% 0/cover no-repeat}
+.f1:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(2,4,5,.8),rgba(2,4,5,.25) 60%,transparent)}
+.f1 .wrap{z-index:2}
+.f1 .small{font:500 13px/1 Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.f1 h1{font-size:clamp(46px,9vw,92px);margin-top:18px;text-shadow:0 2px 30px rgba(0,0,0,.6);max-width:9ch}
+.f1 .hand{font-size:clamp(36px,6vw,64px);color:#fff;margin:12px 0 0 .3em;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.f1 .lead{margin-top:28px;max-width:30ch;font-size:clamp(17px,2.2vw,21px);color:var(--cream);text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.f1 .cta-row{margin-top:36px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.price{font:300 22px/1 Montserrat;color:var(--gold-l)}
+.price small{display:block;margin-top:6px;font:400 11px/1 Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#CDBE9C}
+/* two parts */
+.parts{margin-top:56px;display:grid;gap:22px;text-align:left}
+.card{position:relative;padding:28px 26px 30px;border-radius:28px;background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,0 18px 40px rgba(0,0,0,.4),0 0 40px rgba(227,184,101,.16);color:var(--ink);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 80% at 8% -10%,rgba(255,255,255,.7),transparent 50%)}
+.card>*{position:relative}
+.card .num{font:500 11px/1 Montserrat;letter-spacing:.26em;color:#A8721F}
+.card h3{margin-top:14px;font:500 clamp(22px,4vw,28px)/1.22 Montserrat;color:var(--ink)}
+.card p{margin-top:12px;font-size:17px;line-height:1.6;color:#4A3820}
+.card .meta{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;border:1px dashed rgba(138,90,22,.55);color:#7A5214;font:500 12px/1 Montserrat;letter-spacing:.08em}
+.parts .card:nth-child(2){margin-top:34px}
+@media(min-width:861px){.parts{grid-template-columns:1fr 1fr;gap:28px;align-items:start}.parts .card:nth-child(2){margin-top:60px}}
+.big-q{margin:56px auto 0;max-width:28ch;font-size:clamp(20px,3vw,26px);color:var(--cream)}
+/* about */
+.about{display:grid;gap:34px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;border:1px dashed rgba(227,184,101,.55);background:radial-gradient(120% 80% at 30% 0,rgba(227,184,101,.18),rgba(20,12,6,.6));display:grid;place-items:center;text-align:center;padding:20px;color:var(--gold);font-size:14px;line-height:1.5;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.about h2{font-size:clamp(30px,5vw,46px);margin-top:16px}
+.about p.t{margin-top:20px;max-width:36ch}
+@media(min-width:861px){.about{grid-template-columns:5fr 6fr;gap:80px}.about .pw{transform:rotate(-1.6deg)}}
+.ar{margin-top:22px;font-size:15px;color:#CDBE9C}
+/* final cta */
+.end{padding:50px 0 100px;text-align:center;position:relative;overflow:hidden}
+.endglow{position:absolute;left:50%;bottom:-30%;width:min(150vw,1200px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,222,140,.5),rgba(227,170,80,.2) 40%,transparent 66%);animation:pulse 8s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+.cta{position:relative;z-index:2;margin:0 auto;max-width:540px;padding:40px 26px 36px;border-radius:32px;background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,0 24px 60px rgba(0,0,0,.45),0 0 80px rgba(227,184,101,.35);color:var(--ink)}
+.cta .lb{color:#A8721F}
+.cta h2{margin:14px 0 6px;font:500 clamp(28px,6vw,40px)/1.15 Montserrat;color:var(--ink)}
+.cta .pp{font:300 38px/1 Montserrat;color:#7A5214;margin:16px 0 6px}
+.cta .btn{margin-top:24px}
+.cta small{display:block;margin-top:16px;color:#7A5214;font-size:13px}
+/* modal */
+.ov{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(5,3,2,.78);backdrop-filter:blur(8px);overflow:auto}
+.ov.on{display:grid;animation:fade .4s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.modal{position:relative;width:min(460px,100%);padding:34px 28px 28px;border-radius:30px;background:linear-gradient(150deg,#FBF3E2,#F1E3C6 60%,#E9D5AC);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(227,184,101,.3);color:var(--ink)}
+.modal h3{font:500 25px/1.2 Montserrat;color:var(--ink)}
+.modal .sub{margin-top:8px;font-size:15px;color:#4A3820;line-height:1.55}
+.x{all:unset;position:absolute;right:16px;top:14px;cursor:pointer;font-size:26px;line-height:1;color:#7A5214;width:36px;height:36px;text-align:center}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:3px;border-radius:3px;background:rgba(138,90,22,.25)}
+.steps i.on{background:linear-gradient(90deg,#DDAE4B,#F8E2A0)}
+label{display:block;margin-top:16px;font:500 11px/1 Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#7A5214}
+input[type=text],input[type=email],input[type=password]{width:100%;margin-top:8px;padding:15px 16px;border-radius:14px;border:1px solid rgba(138,90,22,.35);background:rgba(255,255,255,.65);font:400 16px Montserrat;color:var(--ink);outline:none}
+input:focus{border-color:#C98A2B;box-shadow:0 0 0 3px rgba(227,184,101,.35)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;line-height:1.5;color:#4A3820;text-transform:none;letter-spacing:0;font-weight:400}
+.chk input{margin-top:3px;accent-color:#C98A2B}
+.err{margin-top:10px;font-size:13px;color:#A23A1A;min-height:18px}
+.modal .btn{width:100%;margin-top:14px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid rgba(138,90,22,.2)}
+.sum b{font:500 22px Montserrat;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paynote{margin-top:12px;font-size:12px;color:#7A5214;text-align:center}
+.ok{width:76px;height:76px;margin:6px auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#4A3216,#1C1208 78%);box-shadow:0 0 30px rgba(227,184,101,.5)}
+.ok svg{width:38px;height:38px}
+.modal.c{text-align:center}
+.spinner{width:44px;height:44px;margin:30px auto 14px;border-radius:50%;border:3px solid rgba(138,90,22,.25);border-top-color:#C98A2B;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* mail */
+.mailw{position:relative;width:min(560px,100%);border-radius:18px;overflow:hidden;background:#fff;color:#222;box-shadow:0 30px 80px rgba(0,0,0,.6);font-family:system-ui,Arial,sans-serif}
+.mailtop{padding:14px 18px;background:#F1F3F4;border-bottom:1px solid #E0E0E0;font-size:13px;color:#555;line-height:1.55}
+.mailtop b{color:#222}
+.mailbody{padding:26px 24px 30px;font-size:15px;line-height:1.6}
+.mailbody h4{margin:0 0 10px;font-size:19px;font-weight:600;color:#2E2010}
+.cred{margin:16px 0;padding:14px 16px;border-radius:10px;background:#FBF3E2;border:1px solid #E9D5AC;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.8}
+.mailbtn{display:inline-block;margin-top:6px;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,#F8E2A0,#DDAE4B);color:#2A1C06;font:600 13px Montserrat,Arial;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
+.mailfoot{margin-top:20px;font-size:12px;color:#888}
+.ovx{all:unset;position:absolute;right:10px;top:8px;cursor:pointer;font-size:24px;color:#666;width:34px;height:34px;text-align:center;z-index:2}
+/* pages: login & cabinet */
+.page{display:none;min-height:100svh;position:relative}
+.page.on{display:block}
+.login{display:none;min-height:100svh;place-items:center;padding:100px 16px 60px;position:relative}
+.login .modal{position:relative}
+.cab{padding:110px 0 80px;overflow:hidden}
+.cab .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.cab h1{font-size:clamp(32px,6vw,54px);margin-top:14px}
+.cab .acc{margin-top:14px;font-size:14px;color:#CDBE9C}
+.cab .acc b{color:var(--gold-l);font-weight:500}
+.cab-l{margin-top:44px;display:grid;gap:26px}
+.pl{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,rgba(255,238,200,.1),rgba(255,238,200,.03));backdrop-filter:blur(14px);border:1px solid rgba(255,236,196,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.3)}
+.pl .vid{position:relative;aspect-ratio:16/9;background:#050302 url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/hero-beam.jpg) 50% 30%/cover;cursor:pointer;overflow:hidden}
+.pl .vid:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.25),rgba(10,6,4,.7))}
+.pl.p2 .vid{background-image:url(https://raw.githubusercontent.com/antonivanovdesigner/maslikova-site/main/moe-zhivotnoe/assets/sunrise.jpg);background-position:50% 40%}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#4A3216,#1C1208 78%);border:1px solid rgba(255,236,196,.6);box-shadow:0 0 34px rgba(227,184,101,.5);transition:transform .4s var(--ease)}
+.vid:hover .play{transform:scale(1.08)}
+.vid .play svg{width:30px;height:30px;margin-left:4px}
+.vid .stub{position:absolute;left:14px;top:12px;padding:6px 12px;border-radius:999px;border:1px dashed rgba(227,184,101,.6);color:var(--gold-l);font:500 11px/1 Montserrat;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.vid .bar{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:12px;font:400 12px/1 Montserrat;color:#EADFC6}
+.bar .tr{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#DDAE4B,#F8E2A0)}
+.pl .info{padding:24px 24px 26px}
+.pl .info h3{font:500 clamp(22px,4vw,28px)/1.2 Montserrat;color:#fff;margin-top:12px}
+.pl .info p{margin-top:10px;font-size:16px;color:var(--text);max-width:52ch}
+.pl .row{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tag{display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(227,184,101,.14);border:1px solid rgba(227,184,101,.4);font:500 11px/1 Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l)}
+.tag.done{background:rgba(120,180,110,.16);border-color:rgba(150,200,130,.5);color:#CDE8B8}
+.tips{margin-top:34px;padding:22px 24px;border-radius:22px;border:1px dashed rgba(227,184,101,.4);color:var(--gold);font-size:15px;line-height:1.6}
+.rv{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity 1.2s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:200;transform:translate(-50%,30px);opacity:0;padding:13px 22px;border-radius:999px;background:rgba(20,12,6,.92);border:1px solid rgba(227,184,101,.5);color:var(--gold-l);font-size:14px;transition:.5s var(--ease);pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+
+<div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<div class="demo"><span><b>Демо-прототип</b> · оплата и письма имитируются</span><button id="resetDemo">Сбросить демо</button></div>
+
+<!-- LANDING -->
+<div class="page on" id="pg-land">
+<header class="nav"><div class="wrap"><a class="logo" href="#home">Вспомнить Себя…</a><button class="navbtn" data-nav="account">Личный кабинет</button></div></header>
+<section class="f1">
+  <div class="hbg"><div class="photo" role="img" aria-label="Татьяна Масликова в луче света"></div></div>
+  <div class="wrap">
+    <div class="small rv">Практика</div>
+    <h1 class="hd rv" style="--d:.12s">Моё животное</h1>
+    <p class="hand rv" style="--d:.26s">с Татьяной Масликовой</p>
+    <p class="lead rv" style="--d:.4s">Поднять энергию. Собрать себя. И открыть дорогу к встрече со своим внутренним животным.</p>
+    <div class="cta-row rv" style="--d:.55s">
+      <button class="btn" data-buy>Получить практику</button>
+      <div class="price"><span class="PRICE"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tc">
+  <div class="paper"></div><div class="ray" style="left:-30%;top:-40px;--o:.5"><i></i></div>
+  <div class="wrap">
+    <span class="lb rv">В чём идея</span>
+    <p class="big-q rv" style="--d:.1s;max-width:34ch;margin-top:30px">Очень часто нам кажется, что Вселенная нас не замечает. Но, возможно, дело в том, что наша собственная энергия настолько рассеяна, что вместо силы и ясного присутствия мы представляем собой нечто похожее на хаос.</p>
+    <p class="big-q rv" style="--d:.2s;max-width:34ch">Важный смысл здесь: мы не просто ищем своё внутреннее животное — мы сначала создаём состояние, в котором способны его встретить.</p>
+  </div>
+</section>
+
+<section class="sec tc">
+  <div class="paper"></div><div class="ray m" style="right:-34%;top:20px;--o:.55"><i></i></div>
+  <div class="wrap">
+    <span class="lb rv">Практика из двух частей</span>
+    <div class="parts">
+      <article class="card rv"><span class="num">ЧАСТЬ 01</span><h3>Поднятие жизненной энергии</h3><p>Мы соберём и настроим свою энергию, создадим внутреннюю опору и состояние, необходимое для следующего шага.</p></article>
+      <article class="card rv" style="--d:.12s"><span class="num">ЧАСТЬ 02</span><h3>Медитация для встречи со своим внутренним животным</h3><p>С той самой дикой, природной частью себя, которая у многих оказалась забытой или потерянной.</p></article>
+    </div>
+    <p class="big-q rv">Для такой встречи нужна энергия. Поэтому мы начнём с её пробуждения!</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="paper"></div><div class="ray" style="left:-28%;top:-60px;--o:.6"><i></i></div>
+  <div class="wrap about">
+    <div class="pw rv"><div class="portrait">[Портрет до плеч: чёрный костюм, у лестницы.<br>Фото нужно получить от Татьяны]</div></div>
+    <div>
+      <span class="lb rv">Автор</span>
+      <h2 class="hd rv" style="--d:.1s">Татьяна Масликова<span class="it">«Вспомнить Себя…»</span></h2>
+      <p class="t rv" style="--d:.2s">Психолог, СВТ-сертифицированный терапевт по биоэнергетическому анализу в работе с телом</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="endglow"></div>
+  <div class="wrap"><div class="cta rv">
+    <span class="lb">Первый шаг</span>
+    <h2>Моё животное</h2>
+        <div class="pp PRICE"></div>
+    <button class="btn" data-buy>Получить практику</button>
+  </div></div>
+</section>
+</div>
+
+<!-- LOGIN -->
+<div class="login" id="pg-login">
+  <div class="paper"></div>
+  <div class="modal" style="z-index:3">
+    <span class="lb" style="color:#A8721F">Личный кабинет</span>
+    <h3 style="margin-top:12px">Вход</h3>
+    <p class="sub">Введите email и пароль из письма с доступом.</p>
+    <form id="loginForm" novalidate>
+      <label>Email<input type="email" id="lEmail" autocomplete="username"></label>
+      <label>Пароль<input type="password" id="lPass" autocomplete="current-password"></label>
+      <div class="err" id="lErr"></div>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+    <p class="paynote"><a href="#home" style="color:#7A5214">← На страницу практики</a> · <a href="#" id="forgot" style="color:#7A5214">Забыли пароль?</a></p>
+  </div>
+</div>
+
+<!-- CABINET -->
+<div class="page" id="pg-cab">
+<header class="nav"><div class="wrap"><a class="logo" href="#home">Вспомнить Себя…</a><button class="navbtn" id="logout">Выйти</button></div></header>
+<section class="cab">
+  <div class="paper"></div><div class="ray m" style="right:-30%;top:40px;--o:.5"><i></i></div>
+  <div class="wrap">
+    <div class="top"><div>
+      <span class="lb">Личный кабинет</span>
+      <h1 class="hd">Здравствуйте, <span class="it" style="display:inline" id="cName">друг</span></h1>
+      <p class="acc">Практика «Моё животное» · куплено <b id="cDate"></b></p>
+    </div></div>
+    <div class="cab-l">
+      <article class="pl" id="pl1"><div class="vid" data-part="1"><span class="stub">Заглушка видео</span><span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#F6DF9F"/></svg></span><div class="bar"><span class="cur">0:00</span><div class="tr"><i></i></div><span>[время]</span></div></div>
+        <div class="info"><span class="tag" id="t1">Часть 1</span><h3>Поднятие жизненной энергии</h3><p>Мы соберём и настроим свою энергию, создадим внутреннюю опору и состояние, необходимое для следующего шага.</p><div class="row"><button class="btn sm" data-done="1">Отметить просмотренной</button></div></div></article>
+      <article class="pl p2" id="pl2"><div class="vid" data-part="2"><span class="stub">Заглушка видео</span><span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#F6DF9F"/></svg></span><div class="bar"><span class="cur">0:00</span><div class="tr"><i></i></div><span>[время]</span></div></div>
+        <div class="info"><span class="tag" id="t2">Часть 2</span><h3>Медитация для встречи со своим внутренним животным</h3><p>С той самой дикой, природной частью себя, которая у многих оказалась забытой или потерянной.</p><div class="row"><button class="btn sm" data-done="2">Отметить просмотренной</button></div></div></article>
+    </div>
+    
+  </div>
+</section>
+</div>
+
+<!-- BUY MODAL -->
+<div class="ov" id="ovBuy"><div class="modal" id="mBuy">
+  <button class="x" data-close aria-label="Закрыть">×</button>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+  <div id="s1">
+    <h3>Получить практику</h3><p class="sub">Оставьте имя и email: на него придёт доступ в личный кабинет.</p>
+    <form id="f1" novalidate>
+      <label>Ваше имя<input type="text" id="bName" autocomplete="given-name"></label>
+      <label>Email<input type="email" id="bEmail" autocomplete="email"></label>
+      <label class="chk"><input type="checkbox" id="bOk"><span>Согласна(ен) на обработку персональных данных и с условиями оферты</span></label>
+      <div class="err" id="bErr"></div>
+      <button class="btn" type="submit">Перейти к оплате</button>
+    </form>
+  </div>
+  <div id="s2" hidden>
+    <h3>Оплата</h3><p class="sub">Имитация платёжной страницы. Реальные карты не нужны.</p>
+    <div class="sum"><span>Практика «Моё животное»</span><b class="PRICE"></b></div>
+    <form id="f2" novalidate>
+      <label>Номер карты<input type="text" id="cn" inputmode="numeric" value="4242 4242 4242 4242"></label>
+      <div class="row2"><label>Срок<input type="text" value="12/30"></label><label>CVC<input type="text" value="123"></label></div>
+      <button class="btn" type="submit">Оплатить</button>
+    </form>
+    <p class="paynote">В боевой версии здесь откроется виджет ЮKassa / CloudPayments / Tilda Pay</p>
+  </div>
+  <div id="s2b" hidden class="c"><div class="spinner"></div><p class="sub" style="text-align:center">Проводим платёж…</p></div>
+  <div id="s3" hidden class="c" style="text-align:center">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#F6DF9F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>Оплата прошла</h3><p class="sub">Мы отправили письмо с логином и паролем на <b id="sMail"></b>.</p>
+    <button class="btn" id="openMail">Открыть письмо</button>
+    <p class="paynote">Это имитация: на настоящую почту письмо не уходит</p>
+  </div>
+</div></div>
+
+<!-- MAIL -->
+<div class="ov" id="ovMail"><div class="mailw">
+  <button class="ovx" data-close aria-label="Закрыть">×</button>
+  <div class="mailtop"><b>От:</b> Татьяна Масликова &lt;no-reply@vspomnit-sebya.ru&gt;<br><b>Кому:</b> <span id="mTo"></span><br><b>Тема:</b> Доступ к практике «Моё животное»</div>
+  <div class="mailbody">
+    <h4>Здравствуйте, <span id="mName"></span>!</h4>
+    <p>Спасибо за оплату. Практика «Моё животное» уже ждёт вас в личном кабинете.</p>
+    <div class="cred"><b>Логин:</b> <span id="mLogin"></span><br><b>Пароль:</b> <span id="mPass"></span></div>
+    <a class="mailbtn" id="mGo">Войти в личный кабинет</a>
+    <p class="mailfoot">Если письмо пришло по ошибке, просто проигнорируйте его.</p>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var PRICE='1 900 ₽', KEY='animal_proto_v1';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+$$('.PRICE').forEach(function(e){e.textContent=PRICE});
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var S=load();
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2800)}
+function genPass(){var c='abcdefghjkmnpqrstuvwxyz23456789',p='';for(var i=0;i<8;i++)p+=c[Math.floor(Math.random()*c.length)];return p}
+/* routing */
+function route(){
+  var h=location.hash||'#home';
+  var land=$('#pg-land'),login=$('#pg-login'),cab=$('#pg-cab');
+  land.classList.remove('on');cab.classList.remove('on');login.style.display='none';
+  if(h==='#cabinet'){
+    if(!S.session){location.hash='#login';return}
+    cab.classList.add('on');renderCab();
+  }else if(h==='#login'){
+    login.style.display='grid';
+    if(S.order&&!$('#lEmail').value)$('#lEmail').value=S.order.email;
+  }else land.classList.add('on');
+  window.scrollTo(0,0);reveal();
+}
+addEventListener('hashchange',route);
+$$('[data-nav=account]').forEach(function(b){b.onclick=function(){location.hash=S.session?'#cabinet':'#login'}});
+/* modals */
+function open(id){$(id).classList.add('on')}
+function close(){$$('.ov').forEach(function(o){o.classList.remove('on')})}
+$$('[data-close]').forEach(function(b){b.onclick=close});
+$$('.ov').forEach(function(o){o.addEventListener('mousedown',function(e){if(e.target===o)close()})});
+addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function step(n){['s1','s2','s2b','s3'].forEach(function(id){$('#'+id).hidden=id!==n});
+  var idx={s1:0,s2:1,s2b:1,s3:2}[n];$$('#mBuy .steps i').forEach(function(i,k){i.classList.toggle('on',k<=idx)})}
+$$('[data-buy]').forEach(function(b){b.onclick=function(){
+  if(S.order&&S.order.paid){toast('Практика уже куплена. Откройте личный кабинет.');location.hash=S.session?'#cabinet':'#login';return}
+  step('s1');open('#ovBuy');setTimeout(function(){$('#bName').focus()},50)}});
+$('#f1').onsubmit=function(e){e.preventDefault();
+  var n=$('#bName').value.trim(),m=$('#bEmail').value.trim(),err=$('#bErr');
+  if(!n){err.textContent='Укажите имя';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){err.textContent='Проверьте email';return}
+  if(!$('#bOk').checked){err.textContent='Нужно согласие на обработку данных';return}
+  err.textContent='';S.order={name:n,email:m,paid:false};save(S);step('s2')};
+$('#f2').onsubmit=function(e){e.preventDefault();step('s2b');
+  setTimeout(function(){S.order.paid=true;S.order.date=Date.now();S.order.pass=genPass();S.mailSent=true;save(S);
+    $('#sMail').textContent=S.order.email;step('s3')},1800)};
+function fillMail(){var o=S.order;$('#mTo').textContent=o.email;$('#mName').textContent=o.name;$('#mLogin').textContent=o.email;$('#mPass').textContent=o.pass}
+$('#openMail').onclick=function(){close();fillMail();open('#ovMail')};
+$('#mGo').onclick=function(){close();$('#lEmail').value=S.order.email;$('#lPass').value=S.order.pass;location.hash='#login';if(location.hash==='#login')route();toast('Данные из письма подставлены')};
+/* login */
+$('#loginForm').onsubmit=function(e){e.preventDefault();
+  var em=$('#lEmail').value.trim().toLowerCase(),pw=$('#lPass').value,err=$('#lErr');
+  if(!S.order||!S.order.paid){err.textContent='Доступ не найден. Сначала получите практику.';return}
+  if(em!==S.order.email.toLowerCase()||pw!==S.order.pass){err.textContent='Неверный email или пароль';return}
+  err.textContent='';S.session=true;save(S);location.hash='#cabinet'};
+$('#forgot').onclick=function(e){e.preventDefault();if(S.order&&S.order.paid){fillMail();open('#ovMail');toast('Письмо с доступом отправлено повторно')}else toast('Сначала получите практику')};
+$('#logout').onclick=function(){S.session=false;save(S);location.hash='#home'};
+$('#resetDemo').onclick=function(){S={};try{localStorage.removeItem(KEY)}catch(e){}$('#lEmail').value='';$('#lPass').value='';location.hash='#home';route();toast('Демо сброшено')};
+/* cabinet */
+function renderCab(){
+  var o=S.order||{};$('#cName').textContent=o.name||'друг';
+  $('#cDate').textContent=new Date(o.date||Date.now()).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  var d=S.done||{};[1,2].forEach(function(i){var t=$('#t'+i);t.classList.toggle('done',!!d[i]);t.textContent=d[i]?'Часть '+i+' · просмотрена':'Часть '+i;
+    var b=$('[data-done="'+i+'"]');b.textContent=d[i]?'Снять отметку':'Отметить просмотренной';b.classList.toggle('ghost',!!d[i])});
+}
+$$('[data-done]').forEach(function(b){b.onclick=function(){var i=b.getAttribute('data-done');S.done=S.done||{};S.done[i]=!S.done[i];save(S);renderCab()}});
+var timers={};
+$$('.vid').forEach(function(v){v.onclick=function(){
+  var id=v.getAttribute('data-part'),fill=$('.tr i',v),cur=$('.cur',v),pl=$('.play',v),sec=timers[id]?timers[id].sec:0;
+  if(timers[id]&&timers[id].h){clearInterval(timers[id].h);timers[id].h=null;pl.style.opacity=1;return}
+  timers[id]=timers[id]||{sec:0};pl.style.opacity=.15;
+  timers[id].h=setInterval(function(){var t=++timers[id].sec;cur.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);fill.style.width=Math.min(100,t*2)+'%';if(t>=50){clearInterval(timers[id].h);timers[id].h=null;timers[id].sec=0;pl.style.opacity=1;toast('Конец заглушки. Здесь будет видео Татьяны.')}},1000)}});
+/* reveal */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
+function reveal(){$$('.rv:not(.in)').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});setTimeout(function(){$$('.rv').forEach(function(e){e.classList.add('in')})},6000)}
+/* dust */
+var c=$('#dust');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  var cx=c.getContext('2d'),w,h,d=Math.min(devicePixelRatio||1,2),P=[],N=innerWidth<700?45:90;
+  function rs(){w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;cx.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
+  function mk(i){return{x:Math.random()*w,y:i?Math.random()*h:h+10,r:Math.random()*1.9+.4,vy:-(Math.random()*.28+.06),vx:(Math.random()-.5)*.22,ph:Math.random()*6.28,sp:Math.random()*.012+.004,a:Math.random()*.55+.25}}
+  for(var i=0;i<N;i++)P.push(mk(1));
+  (function t(){cx.clearRect(0,0,w,h);for(var i=0;i<N;i++){var p=P[i];p.ph+=p.sp;p.x+=p.vx+Math.sin(p.ph)*.25;p.y+=p.vy;if(p.y<-10||p.x<-10||p.x>w+10)P[i]=mk(0);var al=p.a*(.55+.45*Math.sin(p.ph*3));var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(255,240,190,'+al+')');g.addColorStop(1,'rgba(255,210,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.283);cx.fill()}requestAnimationFrame(t)})();
+}
+route();
+})();
+</script>
